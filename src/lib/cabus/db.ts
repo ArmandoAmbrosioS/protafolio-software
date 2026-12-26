@@ -20,11 +20,12 @@ export type RedeemResult =
 
 let client: Client | null = null;
 
-function getClient(): Client {
+export function getClient(): Client {
   if (!client) {
     const url = process.env.TURSO_DATABASE_URL;
     const authToken = process.env.TURSO_AUTH_TOKEN;
-    if (!url || !authToken) {
+    // Un archivo SQLite local (file:...) no necesita token; útil para pruebas.
+    if (!url || (!authToken && !url.startsWith("file:"))) {
       throw new Error(
         "Faltan TURSO_DATABASE_URL o TURSO_AUTH_TOKEN en las variables de entorno"
       );
